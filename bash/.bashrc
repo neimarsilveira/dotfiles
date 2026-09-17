@@ -5,6 +5,10 @@ if [ -f /etc/bashrc ]; then
 	. /etc/bashrc
 fi
 
+# Enables ctrl+backspace to delete whole word
+bind '"\x1b\x7f": backward-kill-word'
+bind '"\C-h": backward-kill-word'
+
 # Causes bash to append to history instead of overwriting it so if you start a new terminal, you have old session history
 shopt -s histappend
 PROMPT_COMMAND='history -a'
