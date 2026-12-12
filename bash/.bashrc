@@ -182,7 +182,7 @@ export PATH
 bind 'set show-all-if-ambiguous on'
 bind "set completion-ignore-case on"
 
-##### UTILS ##### 
+##### UTILS #####
 
 # Fuzzy Find integration
 # eval "$(fzf --bash)"
@@ -304,7 +304,7 @@ function memuse() {
     fi
 }
 
-# Function to monitor memory of a app
+# Function to monitor an app memory usage
 function memwatch() {
     while true ; do
       tput clear
@@ -328,8 +328,8 @@ function iset_sum_reactions() {
       dx) column_number=3;;
       dy) column_number=4;;
       dz) column_number=5;;
-      *) 
-        echo "Unknown value for <dof>. Valid options are: 'dx', 'dy' and 'dz' "; 
+      *)
+        echo "Unknown value for <dof>. Valid options are: 'dx', 'dy' and 'dz' ";
         return -1;
         ;;
     esac
@@ -363,9 +363,17 @@ function iset_print_iterations() {
     echo "Usage: iset_print_iterationss <file_name>"
     return 1
   fi
-  
+
   file_name=$1
   grep -in "NonLinAnalysis::nonlinearSolve: Converged load step" ${file_name} | awk '{ printf "Step %4s took %3s iterations\n", $6, $(NF) }'
 }
 
 unset rc
+
+# Starts tmux if available
+# if command -v tmux &> /dev/null && [ -n "$PS1" ] && [[ ! "$TERM" =~ screen ]] && [[ ! "$TERM" =~ tmux ]] && [ -z "$TMUX" ]; then
+#   exec tmux && exit;
+# fi
+
+# opencode
+export PATH=/home/nei/.opencode/bin:$PATH
