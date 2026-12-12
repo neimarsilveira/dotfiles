@@ -59,7 +59,6 @@ function __setprompt
 
 	# Show error exit code if there is one
 	if [[ $LAST_COMMAND != 0 ]]; then
-		# PS1="\[${RED}\](\[${LIGHTRED}\]ERROR\[${RED}\])-(\[${LIGHTRED}\]Exit Code \[${WHITE}\]${LAST_COMMAND}\[${RED}\])-(\[${LIGHTRED}\]"
 		PS1="\[${DARKGRAY}\](\[${LIGHTRED}\]ERROR\[${DARKGRAY}\])-(\[${RED}\]Exit Code \[${LIGHTRED}\]${LAST_COMMAND}\[${DARKGRAY}\])-(\[${RED}\]"
 		if [[ $LAST_COMMAND == 1 ]]; then
 			PS1+="General error"
@@ -100,10 +99,10 @@ function __setprompt
 	fi
 
 	# Date
-	PS1+="\[${DARKGRAY}\]("
+	# PS1+="\[${DARKGRAY}\]("
 	# PS1+="\[${CYAN}\]\$(date +%a) $(date +%b-'%-m')" # Date
 	PS1+="${YELLOW}$(date +'%T')" # Time
-	PS1+="\[${DARKGRAY}\])-"
+	# PS1+="\[${DARKGRAY}\])-"
 
 	# CPU
 	# PS1+="(\[${MAGENTA}\]CPU $(cpu)%"
@@ -126,7 +125,7 @@ function __setprompt
 	# fi
 
 	# Current directory
-	PS1+="\[${DARKGRAY}\](\[${LIGHTBLUE}\]\w\[${DARKGRAY}\])"
+	PS1+=" \[${LIGHTBLUE}\]\w"
 
 	# Total size of files in current directory
 	# PS1+="(\[${GREEN}\]$(/bin/ls -lah | /bin/grep -m 1 total | /bin/sed 's/total //')\[${DARKGRAY}\]:"
@@ -139,9 +138,9 @@ function __setprompt
     if [ -n "$branch" ]; then
         status=$(git status --porcelain 2>/dev/null)
         if [[ -n "$status" ]]; then
-          PS1+="-(\[${LIGHTRED}\]$branch* ⚒️ ${DARKGRAY})${NOCOLOR}"
+          PS1+="\[${LIGHTRED}\] ($branch*)${NOCOLOR}"
         else
-          PS1+="-(\[${LIGHTGREEN}\]$branch 🖒 ${DARKGRAY})${NOCOLOR}"
+          PS1+="\[${LIGHTGREEN}\] ($branch)${NOCOLOR}"
         fi
     fi
 
@@ -160,8 +159,7 @@ function __setprompt
 	# PS4 is used for tracing a script in debug mode
 	# PS4='\[${DARKGRAY}\]+\[${NOCOLOR}\] '
 }
-PROMPT_COMMAND='__setprompt'
-
+PROMPT_COMMAND+=("__setprompt")
 
 ##### PATH #####
 
