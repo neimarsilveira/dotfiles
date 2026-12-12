@@ -1,0 +1,62 @@
+theme = "gruber-darker"            # "adwaita-dark", "amberwood", "tokyonight", "catppuccin_mocha", "gruber-darker"
+
+#── Editor Settings ─────────────────────────────────────────────────────────────
+[editor]
+cursorline = true                  # highlight curent line
+true-color = true                  # it seems some thems requires this options in some terminals
+line-number = "relative"           # "absolute" | "relative"
+bufferline = "multiple"            # "never" | "multiple" | "always"
+popup-border = "all"               # "none" | "popup" | "menu" | "all"
+trim-trailing-whitespace = true    # set true to strip trailing spaces on save
+end-of-line-diagnostics = "hint"   # Show inline diagnostics
+
+[editor.soft-wrap]
+enable = true
+wrap-indicator = ""                # set wrap-indicator to "" to hide it
+
+[editor.inline-diagnostics]
+cursor-line = "warning"            # show warnings and errors on the cursorline inline
+other-lines = "warning"            # show warnings and errors on the cursorline inline
+
+[editor.indent-guides]
+render = true                      # vertical guides at each indent level
+skip-levels = 1                    # show guides for the first N levels; 0 = show all
+
+[editor.statusline]                # add position percentage to the status line
+right = ["diagnostics", "selections", "register", "position", "position-percentage", "file-encoding"]
+
+[editor.cursor-shape]
+normal = "block"
+insert = "bar"
+select = "underline"
+
+[editor.lsp]
+display-inlay-hints = false        # hints for arguments in function calls
+
+#── Keybindings ─────────────────────────────────────────────────────────────
+[keys.normal]
+"esc" = ["collapse_selection", "keep_primary_selection"]
+"A-ret" = ":pipe-to hx-open.sh"
+"{" = "goto_prev_paragraph"
+"}" = "goto_next_paragraph"
+
+[keys.select]
+"{" = "goto_prev_paragraph"
+"}" = "goto_next_paragraph"
+
+[keys.insert]
+"esc" = ["collapse_selection", "keep_primary_selection", 'normal_mode']
+"C-c" = ["normal_mode", "toggle_comments", "insert_mode"]
+"C-C" = ["normal_mode", "toggle_block_comments", "insert_mode"]
+
+[keys.normal.space.t]
+# Zen-mode like. Pushes the gutter so text is centralized. Should work for any screen and terminal sizes.
+"z" = ":toggle gutters.line-numbers.min-width %sh{v=$(stty size < /dev/tty | awk '{ print int((($2 - 80) / 2) - 4) }'); [ $v -gt 2 ] && echo $v || echo 3} 3"
+"w" = ":toggle soft-wrap.enable"
+"e" = [
+  ':sh rm -f /tmp/unique-file_f128293jkasdf9k30921laf0slf0',
+  ':insert-output yazi "%{buffer_name}" --chooser-file=/tmp/unique-file_f128293jkasdf9k30921laf0slf0',
+  ':sh printf "\x1b[?1049h\x1b[?2004h" > /dev/tty',
+  ':open %sh{cat /tmp/unique-file_f128293jkasdf9k30921laf0slf0}',
+  ':redraw',
+]

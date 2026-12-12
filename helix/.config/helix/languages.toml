@@ -1,0 +1,58 @@
+[[language]]
+name = "c"
+file-types = ["c", "h"]
+indent = { tab-width = 4, unit = "    " }
+formatter = { command = "clang-format" }
+auto-format = false  # :format format the whole file, = format the selection
+roots = [
+  "compile_commands.json",
+  ".clangd",
+  ".clang-format",
+  "CMakeLists.txt",
+  "Makefile",
+  ".git",
+]
+
+[[language]]
+name = "python"
+language-servers = [ { name = "pylsp", except-features = [ "format" ] }, "ruff"]
+auto-format = true
+formatter = { command = "ruff", args = ["format", "-"] }
+
+[language-server.pylsp.config.pylsp.plugins]
+ruff.enabled = true
+autopep8.enabled = false
+flake8.enabled = false
+mccabe.enabled = false
+pycodestyle.enabled = false
+pyflakes.enabled = false
+pylint.enabled = false
+yapf.enabled = false
+
+[[language]]
+name = "markdown"
+text-width = 80
+auto-format = true
+formatter = { command = "dprint", args = ["fmt", "--stdin", "md"]}
+language-servers = ["marksman", "harper-ls"]
+
+[language-server.harper-ls]
+command = "harper-ls"
+args = ["--stdio"]
+
+[language-server.harper-ls.config.harper-ls]
+diagnosticSeverity = "warning" # show diagnostics as 'warnings' instead of 'hints'
+
+[language-server.harper-ls.config.harper-ls.linters]
+UseTitleCase = false # bug: harper sometimes wrongly treats bullet items as headings.
+
+[[language]]
+name = "latex"
+indent = { tab-width = 2, unit = "  "}
+
+[[language]]
+name = "typst"
+language-servers = ["tinymist"]
+roots = ["typst.toml", ".git"]
+auto-format = true
+formatter = {command = "typstyle", args = ["--wrap-text=fill", "--line-width", "100"]}
