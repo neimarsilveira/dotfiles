@@ -10,8 +10,27 @@ bind '"\x1b\x7f": backward-kill-word'
 bind '"\C-h": backward-kill-word'
 
 # Causes bash to append to history instead of overwriting it so if you start a new terminal, you have old session history
+# Also save each command and reload commands from other sessions
+HISTFILE="$HOME/.bash_history"
+HISTSIZE=100000
+HISTFILESIZE=20000
+HISTCONTROL=ignoredups:ignorespace
+HISTTIMEFORMAT='%F %T '
+
 shopt -s histappend
-PROMPT_COMMAND='history -a'
+shopt -s cmdhist
+shopt -s lithist
+
+# Import history once when this shell starts.
+history -r
+
+# Save this shell's history when it exits.
+trap 'history -a' EXIT
+
+PROMPT_COMMAND=(
+ # "history -a"
+ # "history -n"
+)
 
 ##### PROMPT SETUP #####
 
