@@ -217,8 +217,10 @@ alias bat="bat --color=always"
 alias la='ls -Alh --color=auto'
 alias open=xdg-open
 alias activate_python="source ~/Documents/projects/codes/python/venv/bin/activate"
-# setting micro as EDITOR
-export EDITOR=micro
+
+# setting the EDITOR
+export EDITOR=nvim
+export VISUAL=nvim
 
 ##### FUNCTIONS #####
 
