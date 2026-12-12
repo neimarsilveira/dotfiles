@@ -2,19 +2,6 @@
     "Ctrl-t":         "AddTab&command-edit:open ",
     "Alt-/":          "lua:comment.comment",
     "CtrlUnderscore": "lua:comment.comment",
-    // Code navigation
-    "Alt-o":          "command:jumptag",
-    // LSP
-    "Alt-d":          "command:lsp goto-definition",
-    "Alt-r":          "command:lsp find-references",
-    "Alt-h":          "command:lsp hover",
-    "Alt-s":          "command:lsp document-symbols",
-    "Alt-i":          "command:lsp diagnostic-info",
-    "F2":             "command:lsp rename",
-    "F8":             "command:lsp format",
-    // Tabs
-    "Alt-j":          "PreviousTab|LastTab",
-    "Alt-k":          "NextTab|FirstTab",
     // Moving, selection and words
     "CtrlRight":      "WordRight",
     "CtrlLeft":       "WordLeft",
@@ -30,11 +17,23 @@
     "Alt-Delete":     "DeleteSubWordRight",
     "Alt-Backspace":  "DeleteSubWordLeft",
     "CtrlUp":         "CursorUp&ScrollUp&Center",
-    "CtrlDown":         "CursorDown&ScrollDown&Center",
+    "CtrlDown":       "CursorDown&ScrollDown&Center",
+    "AltShift-[":     "ParagraphPrevious,Center",
+    "AltShift-]":     "ParagraphNext,Center",
     "CtrlShiftUp":    "SelectToParagraphPrevious",
     "CtrlShiftDown":  "SelectToParagraphNext",
-    "Alt-{":          "ParagraphPrevious,Center",
-    "Alt-}":          "ParagraphNext,Center",
     "Alt-.":          "JumpToMatchingBrace",
     "Ctrl-d":         "DuplicateLine",
+    // Code navigation
+    "Alt-o":          "command:jumptag",
+    "Alt-j":          "PreviousTab|LastTab",
+    "Alt-k":          "NextTab|FirstTab",
+    // LSP
+    "Alt-d":          "command:lsp goto-definition",
+    "Alt-r":          "command:lsp find-references",
+    "Alt-h":          "command:lsp hover",
+    "Alt-s":          "command:lsp document-symbols",
+    "Alt-i":          "command:lsp diagnostic-info",
+    "F2":             "command:lsp rename",
+    "F8":             "command:lsp format",
 }
