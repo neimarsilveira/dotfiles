@@ -1,0 +1,23 @@
+BasedOnStyle: LLVM
+ReflowComments: true
+IndentWidth: 4
+ColumnLimit: 140
+AlignAfterOpenBracket: true
+AlignConsecutiveAssignments:
+  Enabled: true
+  AcrossEmptyLines: true
+  AcrossComments: true
+  AlignFunctionDeclarations: true
+  AlignCompound: true
+AlignConsecutiveMacros:
+  Enabled: true
+AlignConsecutiveShortCaseStatements:
+  Enabled: true
+AlignOperands: Align
+BreakBeforeBinaryOperators: true
+AllowAllArgumentsOnNextLine: true
+AllowAllParametersOfDeclarationOnNextLine: true
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 2
+BinPackParameters: OnePerLine
