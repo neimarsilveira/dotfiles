@@ -1,0 +1,22 @@
+{
+  "json": {
+  },
+  "markdown": {
+    "lineWidth": 80,
+    "textWrap": "always",
+  },
+  "ruff": {
+  },
+  "prettier": {
+  },
+  "excludes": [
+    "**/*-lock.json",
+    "**/node_modules"
+  ],
+  "plugins": [
+    "npm:@dprint/json@0.25.2",
+    "npm:@dprint/markdown@0.26.0",
+    "npm:@dprint/ruff@0.11.1",
+    "npm:@dprint/prettier@0.70.0/plugin.json@97c0dccf54ed5b7343e7a3f6418e77bd80afcd2b74beed3a632689d47e392ddc"
+  ]
+}
