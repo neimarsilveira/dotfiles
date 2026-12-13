@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "system",
+    "mode": "system"
+  },
+  "animations": true,
+  "session": {
+    "sidebar": "auto"
+  },
+  "tabs": {
+    "mode": "auto",
+    "layout": "horizontal"
+  },
+  "prompt": {
+    "paste": "full",
+    "image_preview": true
+  },
+  "attention": {
+    "sound": true,
+    "notifications": true
+  }
+}
