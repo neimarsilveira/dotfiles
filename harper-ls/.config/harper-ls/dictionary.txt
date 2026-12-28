@@ -43,6 +43,7 @@ XWayland
 bilinear
 da
 iset
+mixity
 multicrack
 submodels
 tet
