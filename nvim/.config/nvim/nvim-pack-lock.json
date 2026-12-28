@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "gruber-darker-renaissance": {
+      "rev": "3c4baa7ba3f2ade3d79b47287293f4d7e0acbea2",
+      "src": "https://github.com/kryptamine/gruber-darker-renaissance"
+    },
     "gruber-darker.nvim": {
       "rev": "0514d905174b5c17cbb016fa23fbf95adf777015",
       "src": "https://github.com/blazkowolf/gruber-darker.nvim"
@@ -19,6 +23,10 @@
     "nvim-treesitter": {
       "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
+    "nvim-treesitter-textobjects": {
+      "rev": "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects"
     },
     "tabout.nvim": {
       "rev": "9a3499480a8e53dcaa665e2836f287e3b7764009",

@@ -14,16 +14,17 @@ vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
-vim.opt.scrolloff = 8
+vim.opt.scrolloff = 10
+vim.opt.sidescrolloff = 15
 vim.opt.wrap = true
 vim.opt.smartindent = true
 
 -- Markdown text width
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = "markdown",
-    callback = function()
-        vim.opt_local.textwidth = 80
-    end,
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.textwidth = 80
+  end,
 })
 
 -- Splits
@@ -38,7 +39,7 @@ vim.opt.shortmess:append("c")
 
 -- Pop up UI
 vim.opt.pumborder = "rounded"
-vim.opt.pumheight = 5
+vim.opt.pumheight = 8
 
 -- Files and backup
 vim.opt.swapfile = false
@@ -51,9 +52,8 @@ vim.opt.autoread = true
 vim.opt.clipboard:append("unnamedplus") -- use system's clipboard
 vim.opt.isfname:append("@-@")
 vim.api.nvim_create_autocmd("TextYankPost", {
-    desc = "Highlight when yanking (copying) text",
-    callback = function()
-        vim.hl.on_yank()
-    end,
+  desc = "Highlight when yanking (copying) text",
+  callback = function()
+    vim.hl.hl_op()
+  end,
 })
-
